@@ -162,8 +162,8 @@ const createUserForm = useForm({
     name: '',
     loginname: '',
     role_id: '',
-    password: '',
-    password_confirmation: '',
+    password: 'dost',
+    password_confirmation: 'dost',
 })
 
 const announcementForm = useForm({
@@ -1047,6 +1047,8 @@ const setTab = (tab) => {
 
 const openAddUserModal = () => {
     createUserForm.clearErrors()
+    createUserForm.password = 'dost'
+    createUserForm.password_confirmation = 'dost'
     showAddUserModal.value = true
 }
 
@@ -1059,6 +1061,9 @@ const closeAddUserModal = () => {
 }
 
 const submitNewUser = () => {
+    // The backend currently requires password + confirmation. Supply the fixed initial password.
+    createUserForm.password = 'dost'
+    createUserForm.password_confirmation = 'dost'
     createUserForm.post('/admin/users', {
         preserveScroll: true,
         onSuccess: () => {
@@ -1714,7 +1719,6 @@ const historyBadgeClass = (type) => {
                         <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-xl font-black">
                             {{ String(authUser.name || 'A').slice(0, 2).toUpperCase() }}
                         </div>
-
                         <div>
                             <div class="inline-flex rounded-full bg-white/10 px-4 py-1 text-xs font-black uppercase tracking-[0.3em] text-white/70">
                                 Admin Console
@@ -1723,7 +1727,6 @@ const historyBadgeClass = (type) => {
                             <h1 class="mt-3 text-3xl font-black tracking-tight sm:text-4xl">
                                 DTS Administration
                             </h1>
-
                             <p class="mt-2 max-w-3xl text-sm font-medium text-white/80">
                                 Manage user roles, review activity, inspect every document, and publish system announcements.
                             </p>
@@ -2854,30 +2857,9 @@ const historyBadgeClass = (type) => {
                             </p>
                         </div>
 
-                        <div>
-                            <label class="mb-2 block text-sm font-black text-slate-800">Temporary Password</label>
-                            <input
-                                v-model="createUserForm.password"
-                                type="password"
-                                autocomplete="new-password"
-                                placeholder="At least 4 characters"
-                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-semibold text-slate-800 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
-                                :class="createUserForm.errors.password ? 'border-rose-400' : ''"
-                            />
-                            <p v-if="createUserForm.errors.password" class="mt-2 text-xs font-bold text-rose-600">
-                                {{ createUserForm.errors.password }}
-                            </p>
-                        </div>
-
-                        <div>
-                            <label class="mb-2 block text-sm font-black text-slate-800">Confirm Password</label>
-                            <input
-                                v-model="createUserForm.password_confirmation"
-                                type="password"
-                                autocomplete="new-password"
-                                placeholder="Retype the password"
-                                class="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm font-semibold text-slate-800 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100"
-                            />
+                        <div class="md:col-span-2 rounded-2xl border border-indigo-100 bg-indigo-50 px-4 py-3 text-sm font-semibold text-indigo-800">
+                            Default password for new accounts: <span class="font-black">dost</span>.
+                            Give the password to the user securely and have them change it after first login.
                         </div>
                     </div>
 
