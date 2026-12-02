@@ -5920,9 +5920,11 @@ private function viewerCanAccessDocument(
         }
     }
 
-    // Management accounts retain their existing full-document viewing access.
+    // Rights 4 (Boss/Monitoring) can VIEW every document and its history.
+    // Actions remain assignment-scoped through viewerCanActOnDocument().
+    // Preserve the existing viewing permissions of Rights 1 and 3.
     $rights = $this->currentUserRights();
-    if (in_array($rights, ['1', '3'], true)) {
+    if (in_array($rights, ['1', '3', '4'], true)) {
         return true;
     }
 
