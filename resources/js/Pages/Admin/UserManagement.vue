@@ -3569,8 +3569,7 @@ const historyBadgeClass = (type) => {
                     <template v-else>
                         <div
                             v-if="actionHistory.length"
-                            class="space-y-4"
-                        >
+                            class="space-y-4">
                             <article
                                 v-for="history in actionHistory"
                                 :key="history.id"
@@ -3623,8 +3622,7 @@ const historyBadgeClass = (type) => {
 
                         <div
                             v-else
-                            class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
-                        >
+                            class="rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
                             <p class="text-4xl">🕘</p>
                             <p class="mt-4 text-lg font-black text-slate-800">No action history found</p>
                             <p class="mt-2 text-sm font-semibold text-slate-500">

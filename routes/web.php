@@ -68,16 +68,12 @@ Route::middleware(['auth', 'verified'])
         Route::get('/create', [DtsController::class, 'create'])->name('create');
         Route::post('/', [DtsController::class, 'store'])->name('store');
         Route::post('/documents/store', [DtsController::class, 'store'])->name('documents.store');
-
         // Monitoring Dashboard
         Route::get('/monitoring-dashboard', [DtsController::class, 'monitoringDashboard'])->name('monitoring-dashboard');
-
         // Active Announcements for DTS Users
         Route::get('/announcements/active', [AnnouncementController::class, 'active'])->name('announcements.active');
-
         // Library Routes
         Route::get('/library', [DtsController::class, 'library'])->name('library');
-
         // Inventory Routes
         Route::get('/inventory', [InventoryController::class, 'index'])->name('inventory');
         Route::post('/inventory', [InventoryController::class, 'store'])->name('inventory.store');
@@ -85,24 +81,19 @@ Route::middleware(['auth', 'verified'])
         Route::put('/inventory/{inventoryItem}', [InventoryController::class, 'update'])->name('inventory.update');
         Route::delete('/inventory/{inventoryItem}', [InventoryController::class, 'destroy'])->name('inventory.destroy');
         Route::post('/inventory/purchase-request/validate', [InventoryController::class, 'uploadPurchaseRequestValidation'])->name('inventory.purchase-request.validate');
-
         // Library - Personnel
         Route::post('/library/personnel/store', [DtsController::class, 'storePersonnel'])->name('library.personnel.store');
         Route::post('/library/personnel/delete', [DtsController::class, 'deletePersonnel'])->name('library.personnel.delete');
         Route::post('/library/personnel/{id}/update', [DtsController::class, 'updatePersonnel'])->name('library.personnel.update');
-
         Route::post('/library/office/store', [DtsController::class, 'storeOffice'])->name('library.office.store');
         Route::post('/library/office/delete', [DtsController::class, 'deleteOffice'])->name('library.office.delete');
         Route::post('/library/office/{id}/update', [DtsController::class, 'updateOffice'])->name('library.office.update');
-
         Route::post('/library/doctype/store', [DtsController::class, 'storeDocType'])->name('library.doctype.store');
         Route::post('/library/doctype/delete', [DtsController::class, 'deleteDocType'])->name('library.doctype.delete');
         Route::post('/library/doctype/{id}/update', [DtsController::class, 'updateDocType'])->name('library.doctype.update');
-
         Route::post('/library/attachment/store', [DtsController::class, 'storeLibraryAttachment'])->name('library.attachment.store');
         Route::post('/library/attachment/delete', [DtsController::class, 'deleteLibraryAttachment'])->name('library.attachment.delete');
         Route::post('/library/attachment/{id}/update', [DtsController::class, 'updateLibraryAttachment'])->name('library.attachment.update');
-
         Route::post('/library/action-types', [DtsController::class, 'storeActionType'])->name('library.action-types.store');
         Route::patch('/library/action-types/{id}', [DtsController::class, 'updateActionType'])->name('library.action-types.update');
         Route::delete('/library/action-types', [DtsController::class, 'deleteActionType'])->name('library.action-types.delete');
